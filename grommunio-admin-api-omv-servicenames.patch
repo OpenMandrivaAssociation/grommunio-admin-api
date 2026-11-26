@@ -1,6 +1,5 @@
-diff -up grommunio-admin-api-1.18/CMakeLists.txt.omv~ grommunio-admin-api-1.18/CMakeLists.txt
---- grommunio-admin-api-1.18/CMakeLists.txt.omv~	2026-03-13 17:17:46.403800327 +0100
-+++ grommunio-admin-api-1.18/CMakeLists.txt	2026-03-13 17:17:55.093171670 +0100
+--- admin-api-1.21.orig/CMakeLists.txt	2026-08-31 14:44:14.000000000 +0200
++++ admin-api-1.21/CMakeLists.txt	2026-11-26 19:03:52.943139377 +0100
 @@ -17,7 +17,7 @@ include(GNUInstallDirs)
  
  find_package(PkgConfig REQUIRED)
@@ -10,9 +9,8 @@ diff -up grommunio-admin-api-1.18/CMakeLists.txt.omv~ grommunio-admin-api-1.18/C
  
  set(COMMONCONFDIR ${CMAKE_INSTALL_FULL_SYSCONFDIR}/grommunio-admin-common)
  set(COMMONDIR ${CMAKE_INSTALL_FULL_DATADIR}/grommunio-admin-common)
-diff -up grommunio-admin-api-1.18/data/config.yaml.in.omv~ grommunio-admin-api-1.18/data/config.yaml.in
---- grommunio-admin-api-1.18/data/config.yaml.in.omv~	2026-03-13 19:26:02.130440175 +0100
-+++ grommunio-admin-api-1.18/data/config.yaml.in	2026-03-13 19:26:31.198599638 +0100
+--- admin-api-1.21.orig/data/config.yaml.in	2026-08-31 14:44:14.000000000 +0200
++++ admin-api-1.21/data/config.yaml.in	2026-11-26 19:03:53.098640573 +0100
 @@ -14,7 +14,7 @@ options:
      local: 'http://localhost:8080/statusmonitor'
    dashboard:
@@ -22,7 +20,15 @@ diff -up grommunio-admin-api-1.18/data/config.yaml.in.omv~ grommunio-admin-api-1
        - unit: gromox-delivery.service
        - unit: gromox-event.service
        - unit: gromox-http.service
-@@ -37,7 +37,7 @@ logs:
+@@ -22,7 +22,6 @@ options:
+       - unit: gromox-midb.service
+       - unit: gromox-pop3.service
+       - unit: gromox-delivery-queue.service
+-      - unit: gromox-timer.service
+       - unit: gromox-zcore.service
+       - unit: nginx.service
+       - unit: '@PHP_FPM_SERVICE@'
+@@ -37,7 +36,7 @@ logs:
    Admin API:
      source: 'grommunio-admin-api.service'
    Antispam:
@@ -31,9 +37,17 @@ diff -up grommunio-admin-api-1.18/data/config.yaml.in.omv~ grommunio-admin-api-1
    Gromox http:
      source: 'gromox-http.service'
    Gromox smtp:
-diff -up grommunio-admin-api-1.18/data/polkit-10-grommunio.rules.omv~ grommunio-admin-api-1.18/data/polkit-10-grommunio.rules
---- grommunio-admin-api-1.18/data/polkit-10-grommunio.rules.omv~	2026-03-13 17:18:40.805681359 +0100
-+++ grommunio-admin-api-1.18/data/polkit-10-grommunio.rules	2026-03-13 19:25:27.489686033 +0100
+@@ -52,8 +51,6 @@ logs:
+     source: 'gromox-midb.service'
+   Gromox zcore:
+     source: 'gromox-zcore.service'
+-  Gromox timer:
+-    source: 'gromox-timer.service'
+   Gromox event:
+     source: 'gromox-event.service'
+   Postfix:
+--- admin-api-1.21.orig/data/polkit-10-grommunio.rules	2026-08-31 14:44:14.000000000 +0200
++++ admin-api-1.21/data/polkit-10-grommunio.rules	2026-11-26 19:03:53.098750505 +0100
 @@ -2,7 +2,7 @@ polkit.addRule(function(action, subject)
  	const services = [
  		"grommunio-admin-api.service",
@@ -43,8 +57,11 @@ diff -up grommunio-admin-api-1.18/data/polkit-10-grommunio.rules.omv~ grommunio-
  		"grommunio-cui@tty1.service",
  		"grommunio-fetchmail.timer",
  		"grommunio-index.timer",
-@@ -16,7 +16,7 @@ polkit.addRule(function(action, subject)
- 		"gromox-timer.service",
+@@ -13,10 +13,9 @@ polkit.addRule(function(action, subject)
+ 		"gromox-imap.service",
+ 		"gromox-midb.service",
+ 		"gromox-pop3.service",
+-		"gromox-timer.service",
  		"gromox-zcore.service",
  		"nginx.service",
 -		"php-fpm.service",

@@ -1,6 +1,6 @@
 Name:		grommunio-admin-api
-Version:	1.20
-Release:	4
+Version:	1.21
+Release:	1
 Source0:	https://github.com/grommunio/admin-api/archive/refs/tags/%{version}.tar.gz#/grommunio-admin-api-%{version}.tar.gz
 Summary:	Management REST API for grommunio
 URL:		https://github.com/grommunio/admin-api
@@ -44,7 +44,6 @@ Requires:	python%{pyver}dist(uwsgi)
 %patchlist
 grommunio-admin-api-no-artificial-user-limit.patch
 grommunio-admin-api-www-group.patch
-grommunio-admin-api-antispam-unixsocket.patch
 grommunio-admin-api-omv-servicenames.patch
 
 %description
